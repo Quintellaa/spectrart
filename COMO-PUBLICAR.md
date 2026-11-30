@@ -12,9 +12,9 @@ Para testar a prévia: https://www.opengraph.xyz/
 A imagem de prévia fica em `img/og.jpg`.
 
 ## 3. Google Analytics
-1. Crie uma propriedade GA4 em analytics.google.com e copie o ID (`G-XXXXXXX`).
-2. No `index.html`, procure por `GOOGLE ANALYTICS`, troque `G-XXXXXXX` pelo seu ID (2 lugares) e remova o `<!--` e o `-->` em volta do código.
-3. Cada clique no WhatsApp vira o evento **whatsapp_click**, com:
+Já está ativo com o ID `G-2658F7FER9` (procure por `GOOGLE ANALYTICS` no `index.html` se precisar trocar).
+
+Cada clique no WhatsApp vira o evento **whatsapp_click**, com:
    - `produto`: qual produto (ou "geral")
    - `local`: em que parte da página foi o clique
    Para ver por produto: em GA4, **Administrador → Definições personalizadas**, crie as dimensões `produto` e `local`.
