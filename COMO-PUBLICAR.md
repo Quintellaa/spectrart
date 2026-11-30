@@ -19,6 +19,20 @@ Cada clique no WhatsApp vira o evento **whatsapp_click**, com:
    - `local`: em que parte da página foi o clique
    Para ver por produto: em GA4, **Administrador → Definições personalizadas**, crie as dimensões `produto` e `local`.
 
+## 3b. Google Tag Manager
+Instalado com o contêiner `GTM-TCJGDTPW`. O site envia estes eventos para o dataLayer:
+
+| Evento | Quando | Dados |
+|---|---|---|
+| `whatsapp_click` | Clique em qualquer botão do WhatsApp | `produto`, `local` |
+| `faq_open` | Abrir uma pergunta das dúvidas frequentes | `pergunta` |
+| `instagram_click` | Clique em link do Instagram | `local` |
+| `ver_produtos_click` | Clique em "Ver produtos" | `local` |
+
+No GTM: crie um acionador **Evento personalizado** com o nome do evento e variáveis **Variável da camada de dados** para cada dado.
+
+Atenção: o GA4 também está instalado direto no site (bloco `GOOGLE ANALYTICS` no `index.html`). Se você configurar o GA4 dentro do GTM, apague esse bloco para não contar tudo em dobro.
+
 ## 4. Fotos dos produtos
 Coloque as fotos na pasta `img` (`ecobag.jpg`, `necessaire.jpg`, `camiseta.jpg`, `caneca.jpg`, `pano-de-prato.jpg`, `vela.jpg`) e liste os nomes em `const FOTOS = [...]` no fim do `index.html`.
 

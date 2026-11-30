@@ -17,7 +17,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#3B2D52">
 <link rel="apple-touch-icon" href="img/marca/apple-touch-icon.png">
-<!-- GOOGLE ANALYTICS (GA4). Os cliques no WhatsApp são enviados como evento "whatsapp_click", com o local e o produto. -->
+<!-- Google Tag Manager (GTM-TCJGDTPW) -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TCJGDTPW');</script>
+<!-- End Google Tag Manager -->
+<!-- GOOGLE ANALYTICS (GA4) direto pelo gtag. Se você configurar o GA4 dentro do GTM, apague este bloco para não contar tudo em dobro. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2658F7FER9"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-2658F7FER9');</script>
 <script type="application/ld+json">
@@ -266,6 +269,9 @@
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TCJGDTPW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <!-- Ícones reutilizáveis -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -584,22 +590,50 @@
   // A promoção some sozinha a partir desta data (fim do dia 04/12)
   const FIM_PROMO = new Date("2026-12-05T00:00:00-03:00");
 
+  // ====== Rastreamento (Google Tag Manager + Google Analytics) ======
+  // Cada evento vai para o dataLayer (use no GTM: acionador "Evento personalizado"
+  // com o nome do evento; os dados ficam em "Variável da camada de dados").
+  window.dataLayer = window.dataLayer || [];
+  function rastrear(evento, dados) {
+    window.dataLayer.push(Object.assign({ event: evento }, dados));
+    // Envio direto ao GA4 (enquanto o GA4 não estiver configurado dentro do GTM)
+    if (typeof window.gtag === "function") window.gtag("event", evento, dados);
+  }
+  function localDo(el) {
+    if (el.classList.contains("fab")) return "botao-flutuante";
+    const secao = el.closest("section, header, footer, .promo, .topbar");
+    return secao ? (secao.id || secao.className.split(" ")[0]) : "outro";
+  }
+
   // ====== Links do WhatsApp ======
   document.querySelectorAll("[data-wa]").forEach(el => {
     const num = el.dataset.num || WHATSAPP;
     el.href = "https://wa.me/" + num + "?text=" + encodeURIComponent(el.dataset.wa);
     el.target = "_blank";
     el.rel = "noopener";
-    // Rastreamento (funciona quando o Google Analytics estiver instalado)
     el.addEventListener("click", () => {
-      if (typeof window.gtag !== "function") return;
       const card = el.closest(".card");
-      const secao = el.closest("section, header, footer, .promo, .topbar");
-      window.gtag("event", "whatsapp_click", {
+      rastrear("whatsapp_click", {
         produto: card ? card.querySelector("h3").textContent : "geral",
-        local: el.classList.contains("fab") ? "botao-flutuante" : (secao ? (secao.id || secao.className.split(" ")[0]) : "outro")
+        local: localDo(el)
       });
     });
+  });
+
+  // ====== Outros eventos para o GTM ======
+  // Abrir uma pergunta das dúvidas frequentes
+  document.querySelectorAll("#duvidas details").forEach(d => {
+    d.addEventListener("toggle", () => {
+      if (d.open) rastrear("faq_open", { pergunta: d.querySelector("summary").textContent.trim() });
+    });
+  });
+  // Cliques nos links do Instagram
+  document.querySelectorAll('a[href*="instagram.com"]').forEach(a => {
+    a.addEventListener("click", () => rastrear("instagram_click", { local: localDo(a) }));
+  });
+  // Clique em "Ver produtos"
+  document.querySelectorAll('a[href="#produtos"]').forEach(a => {
+    a.addEventListener("click", () => rastrear("ver_produtos_click", { local: localDo(a) }));
   });
 
   // Itens com data de validade (ex.: prazo de Natal)
