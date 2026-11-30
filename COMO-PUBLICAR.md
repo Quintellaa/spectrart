@@ -5,8 +5,8 @@
 2. Opção mais fácil: suba esta pasta para um repositório no GitHub e, na Vercel, clique em **Add New → Project** e importe o repositório. Não precisa configurar nada: é um site estático.
 3. Ao final, a Vercel mostra o endereço do site (ex.: `spectrart.vercel.app`).
 
-## 2. Ativar a prévia do link (WhatsApp / Instagram)
-No `index.html`, procure por `SEU-SITE.vercel.app`, troque pelo endereço real e remova o `<!--` e o `-->` em volta das 3 linhas. Publique de novo.
+## 2. Prévia do link (WhatsApp / Instagram)
+Já está ativa para https://spectrart.vercel.app/. Se um dia usar um domínio próprio, procure por `spectrart.vercel.app` no `index.html` e troque nas 3 linhas da prévia.
 Para testar a prévia: https://www.opengraph.xyz/
 
 A imagem de prévia fica em `img/og.jpg`.
