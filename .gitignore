@@ -1,0 +1,7 @@
+# Configurações locais do editor/assistente
+.claude/
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store
