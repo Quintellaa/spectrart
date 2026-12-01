@@ -12,7 +12,7 @@ Para testar a prévia: https://www.opengraph.xyz/
 A imagem de prévia fica em `img/og.jpg`.
 
 ## 3. Google Analytics
-Já está ativo com o ID `G-2658F7FER9` (procure por `GOOGLE ANALYTICS` no `index.html` se precisar trocar).
+Configurado dentro do GTM (contêiner `GTM-TCJGDTPW`) com o ID `G-2658F7FER9`. O `index.html` não envia nada direto ao GA4.
 
 Cada clique no WhatsApp vira o evento **whatsapp_click**, com:
    - `produto`: qual produto (ou "geral")
@@ -31,7 +31,7 @@ Instalado com o contêiner `GTM-TCJGDTPW`. O site envia estes eventos para o dat
 
 No GTM: crie um acionador **Evento personalizado** com o nome do evento e variáveis **Variável da camada de dados** para cada dado.
 
-Atenção: o GA4 também está instalado direto no site (bloco `GOOGLE ANALYTICS` no `index.html`). Se você configurar o GA4 dentro do GTM, apague esse bloco para não contar tudo em dobro.
+O GA4 é enviado só pelo GTM (tag `GA4 - Google Analytics` + 4 tags `GA4 - Evento - ...`). Não adicione o código do gtag de volta no `index.html`, senão tudo conta em dobro.
 
 ## 4. Fotos dos produtos
 Coloque as fotos na pasta `img` (`ecobag.jpg`, `necessaire.jpg`, `camiseta.jpg`, `caneca.jpg`, `pano-de-prato.jpg`, `vela.jpg`) e liste os nomes em `const FOTOS = [...]` no fim do `index.html`.
