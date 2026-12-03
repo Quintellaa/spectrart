@@ -36,8 +36,6 @@ O GA4 é enviado só pelo GTM (tag `GA4 - Google Analytics` + 4 tags `GA4 - Even
 ## 4. Fotos dos produtos
 Coloque as fotos na pasta `img` (`ecobag.jpg`, `necessaire.jpg`, `camiseta.jpg`, `caneca.jpg`, `pano-de-prato.jpg`, `vela.jpg`) e liste os nomes em `const FOTOS = [...]` no fim do `index.html`.
 
-## 5. Antes de publicar
-- [ ] Trocar os 3 depoimentos de exemplo pelos reais.
 
 ## Coisas que se atualizam sozinhas
 - Promoção de Black Friday some a partir de 05/12.

@@ -176,16 +176,6 @@
   .media svg{position:relative;width:52%;height:auto}
   .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;z-index:2}
 
-  /* ====== Galeria ====== */
-  .gallery-wrap{margin-top:80px}
-  .gallery-wrap h3{font-family:"Fraunces",serif;font-style:italic;font-weight:700;font-size:clamp(1.6rem,3vw,2.1rem);margin-bottom:6px}
-  .gallery-wrap > p{color:var(--tinta-2);margin-bottom:24px}
-  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-  @media (max-width:900px){.gallery{grid-template-columns:repeat(2,1fr)}}
-  .gallery figure{position:relative;border-radius:18px;overflow:hidden;background:var(--lilas-2);border:1px solid var(--lilas)}
-  .gallery img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 62%}
-  .gallery figcaption{position:absolute;left:10px;bottom:10px;right:10px;background:rgba(255,255,255,.94);color:var(--tinta);font-weight:700;font-size:.85rem;padding:.45rem .7rem;border-radius:10px;width:fit-content;max-width:calc(100% - 20px)}
-  .gallery-cta{text-align:center;margin-top:28px}
   .price{position:absolute;right:12px;bottom:12px;z-index:3;background:var(--tinta);color:#fff;font-weight:700;border-radius:999px;padding:.4rem .85rem;font-size:.95rem}
   .price small{font-weight:500;opacity:.85;font-size:.78rem;margin-right:.2rem}
   .card h3{font-family:"Fraunces",serif;font-style:italic;font-weight:700;font-size:1.55rem;margin:18px 0 4px}
@@ -215,16 +205,6 @@
   .step p{color:var(--tinta-2)}
   .steps-cta{text-align:center;margin-top:40px}
 
-  /* ====== Depoimentos ====== */
-  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  @media (max-width:900px){.quotes{grid-template-columns:1fr}}
-  .quote{background:var(--roxo);color:#fff;border-radius:var(--raio);padding:28px}
-  .quote:nth-child(2){background:var(--rosa);color:var(--tinta)}
-  .quote:nth-child(3){background:var(--amarelo);color:var(--tinta)}
-  .quote .stars{letter-spacing:2px;margin-bottom:10px}
-  .quote blockquote{font-family:"Fraunces",serif;font-style:italic;font-size:1.15rem;line-height:1.4}
-  .quote figcaption{margin-top:14px;font-weight:700;font-size:.9rem;opacity:.85}
-  .note{font-size:.9rem;color:var(--tinta-2);margin-top:16px;text-align:center}
 
   /* ====== Cuidados ====== */
   .care{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;align-items:start}
@@ -290,7 +270,6 @@
       <ul>
         <li><a href="#produtos">Produtos</a></li>
         <li><a href="#como">Como encomendar</a></li>
-        <li><a href="#feedbacks">Feedbacks</a></li>
         <li><a href="#duvidas">Dúvidas</a></li>
       </ul>
     </nav>
@@ -431,25 +410,6 @@
           <a class="btn btn-zap" href="#" data-wa="Olá, Spectrart! Quero encomendar a Vela aromática de lavanda (R$ 39,99)."><svg aria-hidden="true"><use href="#zap"/></svg>Pedir pelo WhatsApp</a>
         </article>
       </div>
-
-      <!-- GALERIA: peças reais já produzidas -->
-      <div class="gallery-wrap reveal">
-        <h3>Feitos pela Spectrart</h3>
-        <p>Algumas peças que já saíram daqui. A sua pode ser a próxima.</p>
-        <div class="gallery">
-          <figure><img src="img/galeria-ecobag-tanjiro.jpg" alt="Ecobag personalizada com o personagem Tanjiro" loading="lazy" width="720" height="958"><figcaption>Ecobag Tanjiro</figcaption></figure>
-          <figure><img src="img/galeria-ecobag-gato.jpg" alt="Ecobag personalizada com desenho de gatinho e coração" loading="lazy" width="720" height="960"><figcaption>Ecobag gatinho</figcaption></figure>
-          <figure><img src="img/galeria-caneca-seja-forte.jpg" alt="Caneca com a frase Seja forte, o Edward não ia gostar de te ver triste" loading="lazy" width="720" height="960"><figcaption>Caneca “Seja forte!”</figcaption></figure>
-          <figure><img src="img/galeria-caneca-professora.jpg" alt="Caneca com a frase A 1ª professora a gente não esquece" loading="lazy" width="960" height="1280"><figcaption>Caneca para professora</figcaption></figure>
-          <figure><img src="img/galeria-pano-cerejas.jpg" alt="Pano de prato pintado com cerejas" loading="lazy" width="720" height="958"><figcaption>Pano de prato cerejas</figcaption></figure>
-          <figure><img src="img/galeria-caneca-profe.jpg" alt="Caneca floral com a frase Caneca exclusiva da Profe" loading="lazy" width="960" height="1280"><figcaption>Caneca exclusiva da profe</figcaption></figure>
-          <figure><img src="img/galeria-necessaire-detalhe.jpg" alt="Detalhe de nécessaire personalizada com vários personagens" loading="lazy" width="720" height="960"><figcaption>Nécessaire personagens</figcaption></figure>
-          <figure><img src="img/galeria-vela.jpg" alt="Vela aromática Spectrart com tampa de bambu" loading="lazy" width="960" height="1280"><figcaption>Vela aromática</figcaption></figure>
-        </div>
-        <div class="gallery-cta">
-          <a class="btn btn-zap" href="#" data-wa="Olá, Spectrart! Vi a galeria no site e quero uma peça parecida."><svg aria-hidden="true"><use href="#zap"/></svg>Pedir pelo WhatsApp</a>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -486,22 +446,6 @@
         <a class="btn btn-zap" href="#" data-wa="Olá, Spectrart! Tenho uma ideia de produto personalizado e queria um orçamento."><svg aria-hidden="true"><use href="#zap"/></svg>Pedir pelo WhatsApp</a>
         <p class="assure assure-dark"><svg aria-hidden="true"><use href="#i-check"/></svg>Orçamento sem compromisso. Você aprova a arte antes da produção.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- FEEDBACKS -->
-  <section id="feedbacks" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head center reveal">
-        <h2>Quem compra, volta</h2>
-      </div>
-      <!-- ATENÇÃO: textos de exemplo. Troque pelos feedbacks reais (destaque "Feedbacks" do Instagram) antes de publicar. -->
-      <div class="quotes">
-        <figure class="quote reveal"><div class="stars" aria-label="5 estrelas">★★★★★</div><blockquote>“A ecobag ficou exatamente como eu imaginei. Todo mundo pergunta onde comprei!”</blockquote><figcaption>Cliente Spectrart</figcaption></figure>
-        <figure class="quote reveal"><div class="stars" aria-label="5 estrelas">★★★★★</div><blockquote>“Dei a caneca de presente e foi o maior sucesso. Atendimento super atencioso.”</blockquote><figcaption>Cliente Spectrart</figcaption></figure>
-        <figure class="quote reveal"><div class="stars" aria-label="5 estrelas">★★★★★</div><blockquote>“A vela de lavanda é cheirosa demais e a embalagem é linda.”</blockquote><figcaption>Cliente Spectrart</figcaption></figure>
-      </div>
-      <p class="note">Veja mais feedbacks reais nos destaques do nosso <a href="https://www.instagram.com/spectr.art/" target="_blank" rel="noopener">Instagram</a>.</p>
     </div>
   </section>
 
