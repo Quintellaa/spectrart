@@ -188,6 +188,34 @@
   .chip.hot{background:var(--amarelo);color:var(--roxo)}
   .card .btn{width:100%;padding:.85rem 1rem;font-size:.95rem}
 
+  /* ====== Frete ====== */
+  .card .link-frete{background:none;border:0;padding:.6rem 0 0;margin:0 auto;font:inherit;font-size:.9rem;font-weight:700;color:var(--roxo-2);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
+  .card .link-frete:hover{color:var(--roxo)}
+  .frete{margin-top:48px;background:#fff;border-radius:var(--raio);padding:28px 30px;box-shadow:0 18px 40px -30px rgba(42,32,64,.5);border:1px solid var(--lilas-2)}
+  .frete-txt h3{font-family:"Fraunces",serif;font-style:italic;font-weight:700;font-size:1.7rem;margin-bottom:2px}
+  .frete-txt p{color:var(--tinta-2)}
+  .frete-form{display:grid;grid-template-columns:1.4fr .5fr 1fr auto;gap:12px;align-items:end;margin-top:18px}
+  .frete-form label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:.85rem;color:var(--tinta-2)}
+  .frete-form select,.frete-form input{font:inherit;font-size:1rem;color:var(--tinta);background:var(--lilas-2);border:2px solid transparent;border-radius:12px;padding:.75rem .9rem;min-height:48px;width:100%}
+  .frete-form select:focus,.frete-form input:focus{outline:none;border-color:var(--roxo-2);background:#fff}
+  .btn-calc{background:var(--roxo);color:#fff;padding:.8rem 1.6rem}
+  .btn-calc:hover{background:var(--roxo-2)}
+  .btn-calc[disabled]{opacity:.6;cursor:wait;transform:none}
+  .frete-resultado:empty{display:none}
+  .frete-resultado{margin-top:18px}
+  .frete-destino{font-size:.92rem;color:var(--tinta-2);margin-bottom:10px}
+  .frete-opcoes{list-style:none;display:grid;gap:10px}
+  .frete-opcoes li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;background:var(--lilas-2);border-radius:14px;padding:14px 16px}
+  .frete-opcoes strong{display:block;font-size:1rem}
+  .frete-opcoes small{color:var(--tinta-2);font-size:.88rem}
+  .frete-valor{font-weight:700;font-size:1.15rem;color:var(--roxo);margin-left:auto}
+  .frete-opcoes .btn{padding:.6rem 1rem;font-size:.88rem;min-height:44px}
+  .frete-aviso{background:var(--lilas-2);border-radius:14px;padding:14px 16px;color:var(--tinta)}
+  .frete-aviso .btn{margin-top:10px;padding:.6rem 1rem;font-size:.88rem}
+  .frete-nota{margin-top:14px;font-size:.85rem;color:var(--tinta-2)}
+  @media (max-width:760px){.frete{padding:22px 18px}.frete-form{grid-template-columns:1fr 1fr}.frete-form label:first-child{grid-column:1/-1}.frete-form .btn-calc{grid-column:1/-1}
+    .frete-opcoes li>div{flex-basis:100%}.frete-valor{margin-left:0}.frete-opcoes .btn{margin-left:auto}}
+
   /* ====== Por que ====== */
   .why{background:var(--lilas-2)}
   .why .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
@@ -413,6 +441,35 @@
           <a class="btn btn-zap" href="#" data-wa="Olá, Spectrart! Quero encomendar a Vela aromática (R$ 39,99). Fragrância: "><svg aria-hidden="true"><use href="#zap"/></svg>Pedir pelo WhatsApp</a>
         </article>
       </div>
+
+      <!-- CALCULAR FRETE (Melhor Envio, via /api/frete) -->
+      <div class="frete reveal" id="frete">
+        <div class="frete-txt">
+          <h3>Calcule o frete</h3>
+          <p>Veja o preço e o prazo de entrega para o seu CEP.</p>
+        </div>
+        <form class="frete-form" id="form-frete" novalidate>
+          <label>Produto
+            <select id="frete-produto">
+              <option value="ecobag">Ecobag</option>
+              <option value="necessaire">Nécessaire</option>
+              <option value="camiseta">Camiseta</option>
+              <option value="caneca">Caneca</option>
+              <option value="pano-de-prato">Pano de prato</option>
+              <option value="vela">Vela aromática</option>
+            </select>
+          </label>
+          <label class="frete-qtd">Qtd.
+            <input id="frete-qtd" type="number" min="1" max="50" value="1" inputmode="numeric">
+          </label>
+          <label>Seu CEP
+            <input id="frete-cep" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9">
+          </label>
+          <button class="btn btn-calc" type="submit">Calcular</button>
+        </form>
+        <div id="frete-resultado" class="frete-resultado" aria-live="polite"></div>
+        <p class="frete-nota">O prazo de entrega começa a contar depois da produção (5 a 7 dias úteis após você aprovar a arte). Em São Paulo também dá para combinar entrega local ou retirada.</p>
+      </div>
     </div>
   </section>
 
@@ -578,6 +635,96 @@
   document.querySelectorAll('a[href="#produtos"]').forEach(a => {
     a.addEventListener("click", () => rastrear("ver_produtos_click", { local: localDo(a) }));
   });
+
+  // ====== Calcular frete (Melhor Envio, pela função /api/frete) ======
+  (function () {
+    const form = document.getElementById("form-frete");
+    if (!form) return;
+    const selProduto = document.getElementById("frete-produto");
+    const inpQtd = document.getElementById("frete-qtd");
+    const inpCep = document.getElementById("frete-cep");
+    const botao = form.querySelector("button");
+    const saida = document.getElementById("frete-resultado");
+    const real = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    const zap = (msg) => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+    // máscara 00000-000
+    inpCep.addEventListener("input", () => {
+      const n = inpCep.value.replace(/\D/g, "").slice(0, 8);
+      inpCep.value = n.length > 5 ? n.slice(0, 5) + "-" + n.slice(5) : n;
+    });
+
+    // link "Calcular frete" em cada card de produto
+    const chaves = { "Ecobag": "ecobag", "Nécessaire": "necessaire", "Camiseta": "camiseta", "Caneca": "caneca", "Pano de prato": "pano-de-prato", "Vela aromática": "vela" };
+    document.querySelectorAll(".card").forEach((card) => {
+      const chave = chaves[card.querySelector("h3").textContent.trim()];
+      if (!chave) return;
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "link-frete"; b.textContent = "Calcular frete";
+      b.addEventListener("click", () => {
+        selProduto.value = chave;
+        document.getElementById("frete").scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => inpCep.focus({ preventScroll: true }), 400);
+      });
+      card.appendChild(b);
+    });
+
+    function aviso(texto, msgZap) {
+      saida.innerHTML = '<div class="frete-aviso">' + esc(texto) +
+        (msgZap ? '<br><a class="btn btn-zap" target="_blank" rel="noopener" href="' + zap(msgZap) + '"><svg aria-hidden="true"><use href="#zap"/></svg>Pedir cotação pelo WhatsApp</a>' : "") +
+        "</div>";
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const cep = inpCep.value.replace(/\D/g, "");
+      const produto = selProduto.value;
+      const nomeProduto = selProduto.options[selProduto.selectedIndex].text;
+      const qtd = Math.min(Math.max(parseInt(inpQtd.value, 10) || 1, 1), 50);
+      inpQtd.value = qtd;
+      if (cep.length !== 8) { aviso("Digite um CEP com 8 números."); inpCep.focus(); return; }
+
+      botao.disabled = true; botao.textContent = "Calculando…";
+      saida.innerHTML = "";
+      const cepFmt = cep.slice(0, 5) + "-" + cep.slice(5);
+      let destino = "";
+      try {
+        const via = await fetch("https://viacep.com.br/ws/" + cep + "/json/").then((r) => r.json());
+        if (via && !via.erro) destino = via.localidade + "/" + via.uf;
+        else { aviso("Não encontramos esse CEP. Confira os números e tente de novo."); botao.disabled = false; botao.textContent = "Calcular"; return; }
+      } catch (_) { /* segue sem o nome da cidade */ }
+
+      try {
+        const r = await fetch("/api/frete", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ produto, quantidade: qtd, cep }),
+        });
+        const dados = await r.json().catch(() => ({}));
+        const pedidoBase = "Olá, Spectrart! Quero encomendar " + qtd + "x " + nomeProduto + ". Meu CEP é " + cepFmt + (destino ? " (" + destino + ")" : "") + ".";
+        if (!r.ok || !dados.opcoes) {
+          aviso((dados && dados.erro ? dados.erro + " " : "Não conseguimos calcular agora. ") + "Mande seu CEP pelo WhatsApp que a gente calcula para você.", pedidoBase + " Pode calcular o frete?");
+          return;
+        }
+        rastrear("frete_calculado", { produto, uf: destino.split("/")[1] || "" });
+        const itens = dados.opcoes.map((o) => {
+          const nome = (o.transportadora ? o.transportadora + " " : "") + o.servico;
+          const prazo = o.prazo ? o.prazo + (o.prazo === 1 ? " dia útil" : " dias úteis") : "";
+          const msg = pedidoBase + " Frete escolhido: " + nome + " (" + real(o.preco) + (prazo ? ", " + prazo : "") + ").";
+          return '<li><div><strong>' + esc(nome) + '</strong><small>' + esc(prazo ? "Entrega em até " + prazo : "") + '</small></div>' +
+            '<span class="frete-valor">' + real(o.preco) + '</span>' +
+            '<a class="btn btn-zap" target="_blank" rel="noopener" href="' + zap(msg) + '"><svg aria-hidden="true"><use href="#zap"/></svg>Pedir com este frete</a></li>';
+        }).join("");
+        saida.innerHTML = (destino ? '<p class="frete-destino">Envio para <strong>' + esc(destino) + '</strong> · ' + qtd + "x " + esc(nomeProduto) + "</p>" : "") +
+          '<ul class="frete-opcoes">' + itens + "</ul>";
+      } catch (_) {
+        aviso("Não conseguimos calcular agora. Mande seu CEP pelo WhatsApp que a gente calcula para você.", "Olá, Spectrart! Quero encomendar " + qtd + "x " + nomeProduto + ". Meu CEP é " + cepFmt + ". Pode calcular o frete?");
+      } finally {
+        botao.disabled = false; botao.textContent = "Calcular";
+      }
+    });
+  })();
 
   // Itens com data de validade (ex.: prazo de Natal)
   document.querySelectorAll("[data-ate]").forEach(el => {
