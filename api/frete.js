@@ -91,16 +91,29 @@ async function handler(req, res) {
   }
 
   const servicos = await resposta.json().catch(() => []);
-  const opcoes = (Array.isArray(servicos) ? servicos : [])
+  const todas = (Array.isArray(servicos) ? servicos : [])
     .filter((s) => !s.error && (s.custom_price || s.price))
-    .map((s) => ({
-      transportadora: s.company && s.company.name ? s.company.name : "",
-      servico: s.name,
-      preco: Number(s.custom_price || s.price),
-      prazo: Number(s.custom_delivery_time || s.delivery_time) || null,
-    }))
-    .sort((a, b) => a.preco - b.preco)
-    .slice(0, 5);
+    .map((s) => {
+      const transportadora = s.company && s.company.name ? s.company.name : "";
+      let servico = String(s.name || "").trim();
+      // evita nome repetido, ex.: "Loggi" + "Loggi Ponto" → "Loggi" + "Ponto"
+      if (transportadora && servico.toLowerCase().startsWith(transportadora.toLowerCase() + " ")) {
+        servico = servico.slice(transportadora.length).trim();
+      }
+      return {
+        transportadora,
+        servico,
+        preco: Number(s.custom_price || s.price),
+        prazo: Number(s.custom_delivery_time || s.delivery_time) || null,
+      };
+    })
+    .sort((a, b) => a.preco - b.preco);
+
+  // As 5 mais baratas + PAC e SEDEX dos Correios sempre que estiverem disponíveis
+  const ehCorreios = (o) => /correios/i.test(o.transportadora) && /^(pac|sedex)$/i.test(o.servico);
+  const escolhidas = todas.slice(0, 5);
+  todas.filter(ehCorreios).forEach((o) => { if (!escolhidas.includes(o)) escolhidas.push(o); });
+  const opcoes = escolhidas.sort((a, b) => a.preco - b.preco);
 
   if (!opcoes.length) {
     return res.status(404).json({ erro: "Nenhuma opção de envio para esse CEP." });
